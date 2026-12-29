@@ -54,6 +54,14 @@ fn string_of(cps: Vec<u64>, from: u64, to: u64) -> str {
 // Binary search the generated classification ranges. Callers pass
 // codepoints taken from a real string, so a range always matches.
 fn class_flags(cp: u64) -> u64 {
+    // ASCII fast path: identifiers are usually ASCII, and the
+    // first table entries are exactly these ranges.
+    if cp < 128 {
+        if cp >= 48 && cp <= 57 { return 1 }
+        if cp >= 65 && cp <= 90 { return 5 }
+        if cp >= 97 && cp <= 122 { return 3 }
+        return 0
+    }
     let lo: u64 = 0
     let hi: u64 = CLASS_RANGES.len()
     loop {
@@ -71,18 +79,6 @@ fn class_flags(cp: u64) -> u64 {
     0
 }
 
-fn is_alphanumeric(cp: u64) -> bool {
-    class_flags(cp) & 1 != 0
-}
-
-fn is_lowercase(cp: u64) -> bool {
-    class_flags(cp) & 2 != 0
-}
-
-fn is_uppercase(cp: u64) -> bool {
-    class_flags(cp) & 4 != 0
-}
-
 /// Split `s` into words using heck's boundary rules (see the file
 /// header). The returned words keep their original casing and
 /// contain only alphanumeric characters; every other character is
@@ -93,11 +89,17 @@ fn is_uppercase(cp: u64) -> bool {
 /// `["mixed", "up", "snake", "case"]`.
 pub fn words(s: str) -> Vec<str> {
     let cps = codepoints(s)
+    // Classify each codepoint once; the boundary scan below
+    // consults the flags several times per character.
+    let flags = Vec.new<u64>()
+    for i in 0..cps.len() {
+        flags.push(class_flags(cps[i]))
+    }
     let out = Vec.new<str>()
     let i: u64 = 0
     loop {
         if i >= cps.len() { break }
-        if !is_alphanumeric(cps[i]) {
+        if flags[i] & 1 == 0 {
             i = i + 1
             continue
         }
@@ -107,7 +109,7 @@ pub fn words(s: str) -> Vec<str> {
         // word: 0 = none yet, 1 = lowercase, 2 = uppercase.
         let run_start = i
         loop {
-            if i >= cps.len() || !is_alphanumeric(cps[i]) { break }
+            if i >= cps.len() || flags[i] & 1 == 0 { break }
             i = i + 1
         }
         let run_end = i
@@ -115,21 +117,19 @@ pub fn words(s: str) -> Vec<str> {
         let mode: u64 = 0
         for j in run_start..run_end {
             if j + 1 < run_end {
-                let c = cps[j]
-                let next = cps[j + 1]
-                let next_mode = if is_lowercase(c) {
+                let next_mode = if flags[j] & 2 != 0 {
                     1
-                } else if is_uppercase(c) {
+                } else if flags[j] & 4 != 0 {
                     2
                 } else {
                     mode
                 }
-                if next_mode == 1 && is_uppercase(next) {
+                if next_mode == 1 && flags[j + 1] & 4 != 0 {
                     // Boundary after this character: "hello|World".
                     out.push(string_of(cps, init, j + 1))
                     init = j + 1
                     mode = 0
-                } else if mode == 2 && is_uppercase(c) && is_lowercase(next) {
+                } else if mode == 2 && flags[j] & 4 != 0 && flags[j + 1] & 2 != 0 {
                     // Boundary before this character: "XML|Http".
                     out.push(string_of(cps, init, j))
                     init = j
@@ -199,13 +199,13 @@ fn capitalize_word(word: str) -> str {
     out
 }
 
-// Style codes for convert: how each word is cased and joined.
+// Style codes for convert_style: how each word is cased and joined.
 priv const STYLE_LOWER: u64 = 0
 priv const STYLE_UPPER: u64 = 1
 priv const STYLE_CAPITALIZE: u64 = 2
 priv const STYLE_LOWER_CAMEL: u64 = 3
 
-fn convert(s: str, style: u64, separator: str) -> str {
+fn convert_style(s: str, style: u64, separator: str) -> str {
     let parts = words(s)
     let out = ""
     for i in 0..parts.len() {
@@ -228,65 +228,97 @@ fn convert(s: str, style: u64, separator: str) -> str {
 /// `UpperCamelCase`: every word capitalized, no separator.
 /// `to_upper_camel_case("XMLHttpRequest")` is `"XmlHttpRequest"`.
 pub fn to_upper_camel_case(s: str) -> str {
-    convert(s, STYLE_CAPITALIZE, "")
+    convert_style(s, STYLE_CAPITALIZE, "")
 }
 
 /// Alias of `to_upper_camel_case`, like Rust's `ToPascalCase`.
 pub fn to_pascal_case(s: str) -> str {
-    convert(s, STYLE_CAPITALIZE, "")
+    convert_style(s, STYLE_CAPITALIZE, "")
 }
 
 /// `lowerCamelCase`: first word lowercase, the rest capitalized.
 /// `to_lower_camel_case("XMLHttpRequest")` is `"xmlHttpRequest"`.
 pub fn to_lower_camel_case(s: str) -> str {
-    convert(s, STYLE_LOWER_CAMEL, "")
+    convert_style(s, STYLE_LOWER_CAMEL, "")
 }
 
 /// `snake_case`: words lowercase, joined with `_`.
 /// `to_snake_case("XMLHttpRequest")` is `"xml_http_request"`.
 pub fn to_snake_case(s: str) -> str {
-    convert(s, STYLE_LOWER, "_")
+    convert_style(s, STYLE_LOWER, "_")
 }
 
 /// Alias of `to_snake_case`, like Rust's `ToSnekCase`.
 pub fn to_snek_case(s: str) -> str {
-    convert(s, STYLE_LOWER, "_")
+    convert_style(s, STYLE_LOWER, "_")
 }
 
 /// `SHOUTY_SNAKE_CASE`: words uppercase, joined with `_`.
 /// `to_shouty_snake_case("XMLHttpRequest")` is
 /// `"XML_HTTP_REQUEST"`.
 pub fn to_shouty_snake_case(s: str) -> str {
-    convert(s, STYLE_UPPER, "_")
+    convert_style(s, STYLE_UPPER, "_")
 }
 
 /// Alias of `to_shouty_snake_case`, like Rust's
 /// `ToShoutySnekCase`.
 pub fn to_shouty_snek_case(s: str) -> str {
-    convert(s, STYLE_UPPER, "_")
+    convert_style(s, STYLE_UPPER, "_")
 }
 
 /// `kebab-case`: words lowercase, joined with `-`.
 /// `to_kebab_case("XMLHttpRequest")` is `"xml-http-request"`.
 pub fn to_kebab_case(s: str) -> str {
-    convert(s, STYLE_LOWER, "-")
+    convert_style(s, STYLE_LOWER, "-")
 }
 
 /// `SHOUTY-KEBAB-CASE`: words uppercase, joined with `-`.
 /// `to_shouty_kebab_case("XMLHttpRequest")` is
 /// `"XML-HTTP-REQUEST"`.
 pub fn to_shouty_kebab_case(s: str) -> str {
-    convert(s, STYLE_UPPER, "-")
+    convert_style(s, STYLE_UPPER, "-")
 }
 
 /// `Title Case`: every word capitalized, joined with spaces.
 /// `to_title_case("XMLHttpRequest")` is `"Xml Http Request"`.
 pub fn to_title_case(s: str) -> str {
-    convert(s, STYLE_CAPITALIZE, " ")
+    convert_style(s, STYLE_CAPITALIZE, " ")
 }
 
 /// `Train-Case`: every word capitalized, joined with `-`.
 /// `to_train_case("XMLHttpRequest")` is `"Xml-Http-Request"`.
 pub fn to_train_case(s: str) -> str {
-    convert(s, STYLE_CAPITALIZE, "-")
+    convert_style(s, STYLE_CAPITALIZE, "-")
+}
+
+/// A target case for `convert`, for callers that pick the case
+/// at runtime (code generators, config-driven renaming). Rust
+/// heck has no equivalent enum; each variant maps to the
+/// `to_*_case` function of the same name.
+@derive(Copy)
+pub enum Case {
+    UpperCamel,
+    LowerCamel,
+    Snake,
+    ShoutySnake,
+    Kebab,
+    ShoutyKebab,
+    Title,
+    Train,
+}
+
+/// Convert `s` to the given `case`. Equivalent to calling the
+/// matching `to_*_case` function:
+/// `convert("XMLHttpRequest", .Snake)` is `"xml_http_request"`.
+pub fn convert(s: str, case: Case) -> str {
+    match case {
+        .UpperCamel => to_upper_camel_case(s),
+        .LowerCamel => to_lower_camel_case(s),
+        .Snake => to_snake_case(s),
+        .ShoutySnake => to_shouty_snake_case(s),
+        .Kebab => to_kebab_case(s),
+        .ShoutyKebab => to_shouty_kebab_case(s),
+        .Title => to_title_case(s),
+        .Train => to_train_case(s),
+    }
 }

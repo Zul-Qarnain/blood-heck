@@ -3,19 +3,12 @@
 Thanks for your interest in contributing! Issues and pull
 requests are welcome.
 
-## Star first
+## Getting started
 
-Before your pull request can merge, please **star this
-repository**:
-https://github.com/Zul-Qarnain/blood-heck
-
-Starring is how this small project gets discovered, and it is
-the one thing we ask of every contributor. A star-gate check
-runs on every PR: if you have starred the repo it passes; if
-not, it fails with a comment explaining what to do — star, then
-re-run the check. The repository owner and bots are exempt.
-GitHub cannot stop anyone from *opening* a PR, so the gate works
-by blocking merge.
+Pick an open issue (the `good first issue` label is a friendly
+starting point), or open one describing what you want to change.
+A star is appreciated if this package helped you, but it is
+never required to contribute.
 
 ## Before you push
 

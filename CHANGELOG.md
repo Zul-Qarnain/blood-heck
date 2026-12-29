@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+### Added
+
+- `heck.Case` enum (`UpperCamel`, `LowerCamel`, `Snake`,
+  `ShoutySnake`, `Kebab`, `ShoutyKebab`, `Title`, `Train`) and
+  `heck.convert(s, case)` for callers that pick the target case
+  at runtime. Rust heck has no equivalent; each variant maps to
+  the matching `to_*_case` function.
+- Tests for `Case` dispatch, emoji/combining-mark separators
+  and digraph capitalization (17 tests total).
+
+### Fixed
+
+- CI was red: `blood pkg fetch` failed because no
+  `package.lock` was committed. The (empty-dependency) lockfile
+  is now in the repo.
+- README/CONTRIBUTING claimed a star-gate merge check that does
+  not exist. Removed; starring is appreciated, never required.
+
+### Changed
+
+- Faster classification: ASCII fast path in `class_flags`, and
+  `words` classifies each codepoint once instead of running
+  several binary searches per character. Behaviour unchanged;
+  all Rust heck 0.5.0 vectors still pass.
+
 ## 0.1.0 — 2026-12-29
 
 First release. Swap-in #9 of the Rust to Blood pilot series

@@ -22,5 +22,7 @@ pub fn main() {
     dbg("kebab: ${heck.to_kebab_case(s)}")
     dbg("shouty kebab: ${heck.to_shouty_kebab_case(s)}")
     dbg("title: ${heck.to_title_case(s)}")
-    let _ = dbg("train: ${heck.to_train_case(s)}")
+    dbg("train: ${heck.to_train_case(s)}")
+    // Runtime-chosen case, e.g. from a config value:
+    let _ = dbg("convert .Kebab: ${heck.convert(s, .Kebab)}")
 }

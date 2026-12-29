@@ -3,7 +3,7 @@
 [![CI](https://github.com/Zul-Qarnain/blood-heck/actions/workflows/ci.yml/badge.svg)](https://github.com/Zul-Qarnain/blood-heck/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Blood 0.0.26](https://img.shields.io/badge/Blood-0.0.26-red.svg)](https://github.com/anomalyco/blood)
-[![Tests](https://img.shields.io/badge/tests-15%20offline-brightgreen.svg)](#develop)
+[![Tests](https://img.shields.io/badge/tests-17%20offline-brightgreen.svg)](#develop)
 
 **Case conversion for [Blood](https://github.com/anomalyco/blood)** —
 UpperCamelCase, lowerCamelCase, snake_case, kebab-case,
@@ -23,7 +23,7 @@ match Rust `char` on Unicode 18.0.0, including expansions like
 ## Install
 
 ```sh
-blood pkg add github:Zul-Qarnain/blood-heck@v0.1.0 --name heck
+blood pkg add github:Zul-Qarnain/blood-heck@v0.1.1 --name heck
 blood pkg lock
 ```
 
@@ -88,6 +88,7 @@ display wrappers have no Blood equivalent.
 | `heck.to_title_case(s)` | `"XMLHttpRequest"` → `"Xml Http Request"` |
 | `heck.to_train_case(s)` | `"XMLHttpRequest"` → `"Xml-Http-Request"` |
 | `heck.words(s)` | `"XMLHttpRequest"` → `["XML", "Http", "Request"]` |
+| `heck.convert(s, case)` | runtime-chosen case: `convert(s, .Snake)`, `.UpperCamel`, `.LowerCamel`, `.ShoutySnake`, `.Kebab`, `.ShoutyKebab`, `.Title`, `.Train` |
 
 Edge cases match Rust heck exactly, including the odd ones:
 `to_snake_case("XΣXΣ baﬄe")` is `"xσxς_baﬄe"` (word-final sigma),
@@ -134,15 +135,14 @@ blood test
 blood run heck.examples.convert_identifiers.main
 ```
 
-15 offline tests: the Rust crate's 112 vectors plus Bangla,
-alias, boundary and edge cases.
+17 offline tests: the Rust crate's 112 vectors plus Bangla,
+alias, boundary, `Case` dispatch and edge cases.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please **star the
-repository first** — starring is how this small project gets
-discovered, and a star-gate check blocks merging until you have.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and pull requests are welcome — see
+[CONTRIBUTING.md](CONTRIBUTING.md). A star is appreciated if
+this package helped you, but it is never required.
 
 ## License
 

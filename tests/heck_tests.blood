@@ -209,3 +209,28 @@ test "uncased and other-case letters" {
     assert heck.to_snake_case("Ⅷabc") == "ⅷabc"
     assert heck.to_snake_case("Ⓐbc") == "ⓐbc"
 }
+
+test "case enum dispatch matches to-functions" {
+    let s = "XMLHttpRequest"
+    assert heck.convert(s, .UpperCamel) == heck.to_upper_camel_case(s)
+    assert heck.convert(s, .LowerCamel) == heck.to_lower_camel_case(s)
+    assert heck.convert(s, .Snake) == "xml_http_request"
+    assert heck.convert(s, .ShoutySnake) == heck.to_shouty_snake_case(s)
+    assert heck.convert(s, .Kebab) == heck.to_kebab_case(s)
+    assert heck.convert(s, .ShoutyKebab) == heck.to_shouty_kebab_case(s)
+    assert heck.convert(s, .Title) == heck.to_title_case(s)
+    assert heck.convert(s, .Train) == heck.to_train_case(s)
+    assert heck.convert("", .Snake) == ""
+    assert heck.convert("user_name", .UpperCamel) == "UserName"
+}
+
+test "emoji combining marks and digraphs" {
+    // Emoji are non-alphanumeric separators, like Rust heck.
+    assert heck.to_snake_case("hello👋world") == "hello_world"
+    // Combining marks are separators (codepoints, not graphemes).
+    assert heck.to_snake_case("e\u{301}clair") == "e_clair"
+    // Capitalize uses the full uppercase mapping, not titlecase:
+    // ǳ uppercases to Ǳ (titlecase would be ǲ), as in Rust heck.
+    assert heck.to_upper_camel_case("ǳabc") == "Ǳabc"
+    assert heck.to_snake_case("Ǳabc") == "ǳabc"
+}

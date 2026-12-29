@@ -12,7 +12,7 @@ semantics and test vectors.
 ## Install
 
 ```sh
-blood pkg add github:Zul-Qarnain/blood-heck@v0.1.0 --name heck
+blood pkg add github:Zul-Qarnain/blood-heck@v0.1.1 --name heck
 blood pkg lock
 ```
 
@@ -36,6 +36,7 @@ heck.to_shouty_kebab_case("CamelCase")      // "CAMEL-CASE"
 heck.to_title_case("snake_case")            // "Snake Case"
 heck.to_train_case("snake_case")            // "Snake-Case"
 heck.words("XMLHttpRequest")                // ["XML", "Http", "Request"]
+heck.convert("XMLHttpRequest", .Snake)      // runtime-chosen Case enum
 ```
 
 ## Rules an agent must not get wrong
