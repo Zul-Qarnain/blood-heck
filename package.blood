@@ -1,0 +1,7 @@
+/// Case conversion for Blood: UpperCamelCase, lowerCamelCase, snake_case, kebab-case, SHOUTY_SNAKE_CASE, SHOUTY-KEBAB-CASE, Title Case and Train-Case with heck word-boundary rules, over Unicode codepoints. Pure Blood, no capabilities.
+Package {
+    name: "heck"
+    version: "0.1.0"
+    caps: []
+    toolchain: "0.0.26"
+}

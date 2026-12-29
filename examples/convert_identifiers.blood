@@ -1,0 +1,26 @@
+namespace heck.examples.convert_identifiers
+
+/// Convert field/identifier names between cases, plus a tour of
+/// every conversion. All data is fake. This package declares
+/// `caps: []`, so the example prints with `dbg` (no host
+/// capability needed) instead of stdio.
+/// Run: blood run heck.examples.convert_identifiers.main
+pub fn main() {
+    let fields = ["user_name", "XMLHttpRequest", "order-total-price", "FIELD_NAME11"]
+    for i in 0..fields.len() {
+        let name = fields[i]
+        dbg("$name -> snake=${heck.to_snake_case(name)} camel=${heck.to_lower_camel_case(name)} pascal=${heck.to_pascal_case(name)}")
+    }
+    let s = "this-contains_ ALLKinds OfWord_Boundaries"
+    dbg("words: ${heck.words(s)}")
+    dbg("upper camel: ${heck.to_upper_camel_case(s)}")
+    dbg("lower camel: ${heck.to_lower_camel_case(s)}")
+    dbg("snake: ${heck.to_snake_case(s)}")
+    dbg("snek: ${heck.to_snek_case(s)}")
+    dbg("shouty snake: ${heck.to_shouty_snake_case(s)}")
+    dbg("shouty snek: ${heck.to_shouty_snek_case(s)}")
+    dbg("kebab: ${heck.to_kebab_case(s)}")
+    dbg("shouty kebab: ${heck.to_shouty_kebab_case(s)}")
+    dbg("title: ${heck.to_title_case(s)}")
+    let _ = dbg("train: ${heck.to_train_case(s)}")
+}

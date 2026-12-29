@@ -1,0 +1,211 @@
+namespace heck.tests
+
+// Test vectors ported from the Rust heck 0.5.0 test suite
+// (MIT OR Apache-2.0, see README attribution), plus
+// Bangla, alias, boundary and edge cases of our own.
+
+test "rust vectors to_kebab_case" {
+    assert heck.to_kebab_case("CamelCase") == "camel-case"
+    assert heck.to_kebab_case("This is Human case.") == "this-is-human-case"
+    assert heck.to_kebab_case("MixedUP CamelCase, with some Spaces") == "mixed-up-camel-case-with-some-spaces"
+    assert heck.to_kebab_case("mixed_up_ snake_case with some _spaces") == "mixed-up-snake-case-with-some-spaces"
+    assert heck.to_kebab_case("kebab-case") == "kebab-case"
+    assert heck.to_kebab_case("SHOUTY_SNAKE_CASE") == "shouty-snake-case"
+    assert heck.to_kebab_case("snake_case") == "snake-case"
+    assert heck.to_kebab_case("this-contains_ ALLKinds OfWord_Boundaries") == "this-contains-all-kinds-of-word-boundaries"
+    assert heck.to_kebab_case("XΣXΣ baﬄe") == "xσxς-baﬄe"
+    assert heck.to_kebab_case("XMLHttpRequest") == "xml-http-request"
+    assert heck.to_kebab_case("لِنَذْهَبْ إِلَى السِّيْنَمَا") == "لِنَذْهَبْ-إِلَى-السِّيْنَمَا"
+    assert heck.to_kebab_case("ファイルを読み込み") == "ファイルを読み込み"
+    assert heck.to_kebab_case("祝你一天过得愉快") == "祝你一天过得愉快"
+}
+
+test "rust vectors to_lower_camel_case" {
+    assert heck.to_lower_camel_case("CamelCase") == "camelCase"
+    assert heck.to_lower_camel_case("This is Human case.") == "thisIsHumanCase"
+    assert heck.to_lower_camel_case("MixedUP CamelCase, with some Spaces") == "mixedUpCamelCaseWithSomeSpaces"
+    assert heck.to_lower_camel_case("mixed_up_ snake_case, with some _spaces") == "mixedUpSnakeCaseWithSomeSpaces"
+    assert heck.to_lower_camel_case("kebab-case") == "kebabCase"
+    assert heck.to_lower_camel_case("SHOUTY_SNAKE_CASE") == "shoutySnakeCase"
+    assert heck.to_lower_camel_case("snake_case") == "snakeCase"
+    assert heck.to_lower_camel_case("this-contains_ ALLKinds OfWord_Boundaries") == "thisContainsAllKindsOfWordBoundaries"
+    assert heck.to_lower_camel_case("XΣXΣ baﬄe") == "xσxςBaﬄe"
+    assert heck.to_lower_camel_case("XMLHttpRequest") == "xmlHttpRequest"
+}
+
+test "rust vectors to_shouty_kebab_case" {
+    assert heck.to_shouty_kebab_case("CamelCase") == "CAMEL-CASE"
+    assert heck.to_shouty_kebab_case("This is Human case.") == "THIS-IS-HUMAN-CASE"
+    assert heck.to_shouty_kebab_case("MixedUP CamelCase, with some Spaces") == "MIXED-UP-CAMEL-CASE-WITH-SOME-SPACES"
+    assert heck.to_shouty_kebab_case("mixed_up_ snake_case with some _spaces") == "MIXED-UP-SNAKE-CASE-WITH-SOME-SPACES"
+    assert heck.to_shouty_kebab_case("kebab-case") == "KEBAB-CASE"
+    assert heck.to_shouty_kebab_case("SHOUTY_SNAKE_CASE") == "SHOUTY-SNAKE-CASE"
+    assert heck.to_shouty_kebab_case("snake_case") == "SNAKE-CASE"
+    assert heck.to_shouty_kebab_case("this-contains_ ALLKinds OfWord_Boundaries") == "THIS-CONTAINS-ALL-KINDS-OF-WORD-BOUNDARIES"
+    assert heck.to_shouty_kebab_case("XΣXΣ baﬄe") == "XΣXΣ-BAFFLE"
+    assert heck.to_shouty_kebab_case("XMLHttpRequest") == "XML-HTTP-REQUEST"
+    assert heck.to_shouty_kebab_case("SHOUTY-KEBAB-CASE") == "SHOUTY-KEBAB-CASE"
+}
+
+test "rust vectors to_shouty_snake_case" {
+    assert heck.to_shouty_snake_case("CamelCase") == "CAMEL_CASE"
+    assert heck.to_shouty_snake_case("This is Human case.") == "THIS_IS_HUMAN_CASE"
+    assert heck.to_shouty_snake_case("MixedUP CamelCase, with some Spaces") == "MIXED_UP_CAMEL_CASE_WITH_SOME_SPACES"
+    assert heck.to_shouty_snake_case("mixed_up_snake_case with some _spaces") == "MIXED_UP_SNAKE_CASE_WITH_SOME_SPACES"
+    assert heck.to_shouty_snake_case("kebab-case") == "KEBAB_CASE"
+    assert heck.to_shouty_snake_case("SHOUTY_SNAKE_CASE") == "SHOUTY_SNAKE_CASE"
+    assert heck.to_shouty_snake_case("snake_case") == "SNAKE_CASE"
+    assert heck.to_shouty_snake_case("this-contains_ ALLKinds OfWord_Boundaries") == "THIS_CONTAINS_ALL_KINDS_OF_WORD_BOUNDARIES"
+    assert heck.to_shouty_snake_case("XΣXΣ baﬄe") == "XΣXΣ_BAFFLE"
+    assert heck.to_shouty_snake_case("XMLHttpRequest") == "XML_HTTP_REQUEST"
+}
+
+test "rust vectors to_snake_case" {
+    assert heck.to_snake_case("CamelCase") == "camel_case"
+    assert heck.to_snake_case("This is Human case.") == "this_is_human_case"
+    assert heck.to_snake_case("MixedUP CamelCase, with some Spaces") == "mixed_up_camel_case_with_some_spaces"
+    assert heck.to_snake_case("mixed_up_ snake_case with some _spaces") == "mixed_up_snake_case_with_some_spaces"
+    assert heck.to_snake_case("kebab-case") == "kebab_case"
+    assert heck.to_snake_case("SHOUTY_SNAKE_CASE") == "shouty_snake_case"
+    assert heck.to_snake_case("snake_case") == "snake_case"
+    assert heck.to_snake_case("this-contains_ ALLKinds OfWord_Boundaries") == "this_contains_all_kinds_of_word_boundaries"
+    assert heck.to_snake_case("XΣXΣ baﬄe") == "xσxς_baﬄe"
+    assert heck.to_snake_case("XMLHttpRequest") == "xml_http_request"
+    assert heck.to_snake_case("FIELD_NAME11") == "field_name11"
+    assert heck.to_snake_case("99BOTTLES") == "99bottles"
+    assert heck.to_snake_case("FieldNamE11") == "field_nam_e11"
+    assert heck.to_snake_case("abc123def456") == "abc123def456"
+    assert heck.to_snake_case("abc123DEF456") == "abc123_def456"
+    assert heck.to_snake_case("abc123Def456") == "abc123_def456"
+    assert heck.to_snake_case("abc123DEf456") == "abc123_d_ef456"
+    assert heck.to_snake_case("ABC123def456") == "abc123def456"
+    assert heck.to_snake_case("ABC123DEF456") == "abc123def456"
+    assert heck.to_snake_case("ABC123Def456") == "abc123_def456"
+    assert heck.to_snake_case("ABC123DEf456") == "abc123d_ef456"
+    assert heck.to_snake_case("ABC123dEEf456FOO") == "abc123d_e_ef456_foo"
+    assert heck.to_snake_case("abcDEF") == "abc_def"
+    assert heck.to_snake_case("ABcDE") == "a_bc_de"
+}
+
+test "rust vectors to_title_case" {
+    assert heck.to_title_case("CamelCase") == "Camel Case"
+    assert heck.to_title_case("This is Human case.") == "This Is Human Case"
+    assert heck.to_title_case("MixedUP CamelCase, with some Spaces") == "Mixed Up Camel Case With Some Spaces"
+    assert heck.to_title_case("mixed_up_ snake_case, with some _spaces") == "Mixed Up Snake Case With Some Spaces"
+    assert heck.to_title_case("kebab-case") == "Kebab Case"
+    assert heck.to_title_case("SHOUTY_SNAKE_CASE") == "Shouty Snake Case"
+    assert heck.to_title_case("snake_case") == "Snake Case"
+    assert heck.to_title_case("this-contains_ ALLKinds OfWord_Boundaries") == "This Contains All Kinds Of Word Boundaries"
+    assert heck.to_title_case("XΣXΣ baﬄe") == "Xσxς Baﬄe"
+    assert heck.to_title_case("XMLHttpRequest") == "Xml Http Request"
+}
+
+test "rust vectors to_train_case" {
+    assert heck.to_train_case("CamelCase") == "Camel-Case"
+    assert heck.to_train_case("This is Human case.") == "This-Is-Human-Case"
+    assert heck.to_train_case("MixedUP CamelCase, with some Spaces") == "Mixed-Up-Camel-Case-With-Some-Spaces"
+    assert heck.to_train_case("mixed_up_ snake_case with some _spaces") == "Mixed-Up-Snake-Case-With-Some-Spaces"
+    assert heck.to_train_case("kebab-case") == "Kebab-Case"
+    assert heck.to_train_case("SHOUTY_SNAKE_CASE") == "Shouty-Snake-Case"
+    assert heck.to_train_case("snake_case") == "Snake-Case"
+    assert heck.to_train_case("this-contains_ ALLKinds OfWord_Boundaries") == "This-Contains-All-Kinds-Of-Word-Boundaries"
+    assert heck.to_train_case("XΣXΣ baﬄe") == "Xσxς-Baﬄe"
+    assert heck.to_train_case("XMLHttpRequest") == "Xml-Http-Request"
+    assert heck.to_train_case("FIELD_NAME11") == "Field-Name11"
+    assert heck.to_train_case("99BOTTLES") == "99bottles"
+    assert heck.to_train_case("FieldNamE11") == "Field-Nam-E11"
+    assert heck.to_train_case("abc123def456") == "Abc123def456"
+    assert heck.to_train_case("abc123DEF456") == "Abc123-Def456"
+    assert heck.to_train_case("abc123Def456") == "Abc123-Def456"
+    assert heck.to_train_case("abc123DEf456") == "Abc123-D-Ef456"
+    assert heck.to_train_case("ABC123def456") == "Abc123def456"
+    assert heck.to_train_case("ABC123DEF456") == "Abc123def456"
+    assert heck.to_train_case("ABC123Def456") == "Abc123-Def456"
+    assert heck.to_train_case("ABC123DEf456") == "Abc123d-Ef456"
+    assert heck.to_train_case("ABC123dEEf456FOO") == "Abc123d-E-Ef456-Foo"
+    assert heck.to_train_case("abcDEF") == "Abc-Def"
+    assert heck.to_train_case("ABcDE") == "A-Bc-De"
+}
+
+test "rust vectors to_upper_camel_case" {
+    assert heck.to_upper_camel_case("CamelCase") == "CamelCase"
+    assert heck.to_upper_camel_case("This is Human case.") == "ThisIsHumanCase"
+    assert heck.to_upper_camel_case("MixedUP_CamelCase, with some Spaces") == "MixedUpCamelCaseWithSomeSpaces"
+    assert heck.to_upper_camel_case("mixed_up_ snake_case, with some _spaces") == "MixedUpSnakeCaseWithSomeSpaces"
+    assert heck.to_upper_camel_case("kebab-case") == "KebabCase"
+    assert heck.to_upper_camel_case("SHOUTY_SNAKE_CASE") == "ShoutySnakeCase"
+    assert heck.to_upper_camel_case("snake_case") == "SnakeCase"
+    assert heck.to_upper_camel_case("this-contains_ ALLKinds OfWord_Boundaries") == "ThisContainsAllKindsOfWordBoundaries"
+    assert heck.to_upper_camel_case("XΣXΣ baﬄe") == "XσxςBaﬄe"
+    assert heck.to_upper_camel_case("XMLHttpRequest") == "XmlHttpRequest"
+}
+test "aliases match rust" {
+    assert heck.to_pascal_case("XMLHttpRequest") == heck.to_upper_camel_case("XMLHttpRequest")
+    assert heck.to_snek_case("XMLHttpRequest") == heck.to_snake_case("XMLHttpRequest")
+    assert heck.to_shouty_snek_case("XMLHttpRequest") == heck.to_shouty_snake_case("XMLHttpRequest")
+    assert heck.to_pascal_case("snake_case") == "SnakeCase"
+}
+
+test "words boundary splitting" {
+    let parts = heck.words("XMLHttpRequest")
+    assert parts.len() == 3
+    assert parts[0] == "XML"
+    assert parts[1] == "Http"
+    assert parts[2] == "Request"
+    let mixed = heck.words("mixed_up_ snake-case")
+    assert mixed.len() == 4
+    assert mixed[0] == "mixed"
+    assert mixed[3] == "case"
+    assert heck.words("").len() == 0
+    assert heck.words("___ --- ...").len() == 0
+    let digits = heck.words("abc123DEF456")
+    assert digits.len() == 2
+    assert digits[0] == "abc123"
+    assert digits[1] == "DEF456"
+}
+
+test "empty separators and single characters" {
+    assert heck.to_snake_case("") == ""
+    assert heck.to_upper_camel_case("") == ""
+    assert heck.to_title_case("___") == ""
+    assert heck.to_kebab_case("  --  ") == ""
+    assert heck.to_snake_case("a") == "a"
+    assert heck.to_upper_camel_case("a") == "A"
+    assert heck.to_lower_camel_case("Z") == "z"
+    assert heck.to_shouty_snake_case("9") == "9"
+    assert heck.to_snake_case("__hello__world__") == "hello_world"
+}
+
+test "acronyms and digits" {
+    assert heck.to_snake_case("HTTPSConnection2xx") == "https_connection2xx"
+    assert heck.to_snake_case("version2Update") == "version2_update"
+    assert heck.to_snake_case("ABCd") == "ab_cd"
+    assert heck.to_snake_case("ABcD") == "a_bc_d"
+    assert heck.to_lower_camel_case("FIELD_NAME11") == "fieldName11"
+}
+
+test "bangla words stay intact" {
+    assert heck.to_snake_case("বাংলা ভাষা") == "বাংলা_ভাষা"
+    assert heck.to_kebab_case("ঢাকা শহর") == "ঢাকা-শহর"
+    assert heck.to_title_case("বাংলা ভাষা") == "বাংলা ভাষা"
+    assert heck.to_snake_case("banglaবাংলাText") == "banglaবাংলা_text"
+    assert heck.to_upper_camel_case("বাংলা ভাষা") == "বাংলাভাষা"
+}
+
+test "full case mappings and final sigma" {
+    assert heck.to_shouty_snake_case("straße") == "STRASSE"
+    assert heck.to_snake_case("İstanbul") == "i̇stanbul"
+    assert heck.to_shouty_kebab_case("ﬁleName") == "FILE-NAME"
+    assert heck.to_upper_camel_case("ﬁleName") == "FIleName"
+    assert heck.to_snake_case("Σ") == "ς"
+    assert heck.to_snake_case("ΣΣ") == "σς"
+    assert heck.to_title_case("ΣΣ") == "Σς"
+}
+
+test "uncased and other-case letters" {
+    assert heck.to_snake_case("ǅabc") == "ǆabc"
+    assert heck.to_shouty_snake_case("ǅabc") == "ǄABC"
+    assert heck.to_snake_case("ªbc") == "ªbc"
+    assert heck.to_snake_case("Ⅷabc") == "ⅷabc"
+    assert heck.to_snake_case("Ⓐbc") == "ⓐbc"
+}
