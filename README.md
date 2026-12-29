@@ -22,14 +22,12 @@ match Rust `char` on Unicode 18.0.0, including expansions like
 
 ## Install
 
-Once published:
-
 ```sh
 blood pkg add github:Zul-Qarnain/blood-heck@v0.1.0 --name heck
 blood pkg lock
 ```
 
-Or from the blood.supply registry, once listed there:
+Or from the [blood.supply registry](https://blood.supply/registry/#/zul-qarnain/heck):
 
 ```sh
 blood pkg add zul-qarnain/heck
