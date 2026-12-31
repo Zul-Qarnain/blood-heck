@@ -4,6 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Blood 0.0.26](https://img.shields.io/badge/Blood-0.0.26-red.svg)](https://github.com/anomalyco/blood)
 [![Tests](https://img.shields.io/badge/tests-17%20offline-brightgreen.svg)](#develop)
+[![BloodPkg](https://bloodpkg.org/badge/zul-qarnain/blood-heck.svg)](https://bloodpkg.org/pkg/zul-qarnain/blood-heck/)
 
 **Case conversion for [Blood](https://github.com/anomalyco/blood)** —
 UpperCamelCase, lowerCamelCase, snake_case, kebab-case,
